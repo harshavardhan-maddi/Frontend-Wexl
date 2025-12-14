@@ -1,0 +1,175 @@
+<div class="ap-shell">
+  <div class="ap-layout">
+
+    <!-- LEFT SIDE: brand + hero + doctor image -->
+    <div class="ap-left">
+      <div class="ap-brand">
+        <div class="ap-logo-mark">
+          <span class="cross">+</span>
+        </div>
+        <div class="ap-brand-text">
+          <h1>MedCare Hospitals</h1>
+          <p>Touching lives, every day</p>
+        </div>
+      </div>
+
+      <div class="ap-left-content">
+        <h2>Staff access portal</h2>
+        <p>
+          Secure login for hospital administration, doctors and reception team.
+        </p>
+        <ul>
+          <li>24x7 access to hospital systems</li>
+          <li>Role-based restricted modules</li>
+          <li>Protected with internal credentials</li>
+        </ul>
+      </div>
+
+      <div class="ap-left-image">
+        <img
+          src="doctor.jpeg"
+          alt="Doctor Illustration"
+        />
+      </div>
+
+      <div class="ap-left-footer">
+        © {{ currentYear }} MedCare Hospitals
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: role selection / login -->
+    <div class="ap-right">
+
+      <!-- ================= ROLE SELECTION ================= -->
+      <div *ngIf="!selectedRole" class="ap-card">
+        <h2 class="ap-card-title">Login to your account</h2>
+        <p class="ap-card-subtitle">Choose your role to continue</p>
+
+        <!-- primary options -->
+        <div class="ap-role-grid">
+          <button
+            class="ap-role-tile"
+            type="button"
+            (click)="selectRole('Doctor')"
+          >
+            <div class="role-icon-circle doctor">
+              👨‍⚕️
+            </div>
+            <div class="role-text">
+              <span class="role-name">Doctor</span>
+              <span class="role-caption">Clinical & patient records</span>
+            </div>
+          </button>
+
+          <button
+            class="ap-role-tile"
+            type="button"
+            (click)="selectRole('Reception')"
+          >
+            <div class="role-icon-circle reception">
+              🧑‍💼
+            </div>
+            <div class="role-text">
+              <span class="role-name">Reception</span>
+              <span class="role-caption">Front desk & appointments</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- secondary admin option -->
+        <div class="ap-role-secondary">
+          <span class="secondary-label">Other access</span>
+          <button
+            class="ap-admin-link"
+            type="button"
+            (click)="selectRole('Admin')"
+          >
+            <span class="admin-icon">🛡️</span>
+            <span>Login as Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= LOGIN FORM ================= -->
+      <div *ngIf="selectedRole" class="ap-card">
+        <div class="ap-card-header">
+          <button type="button" class="back-link" (click)="backToRoleSelection()">
+            ← Change role
+          </button>
+
+          <div class="selected-role-block">
+            <div class="role-icon-circle"
+                 [ngClass]="{
+                   'admin': selectedRole === 'Admin',
+                   'doctor': selectedRole === 'Doctor',
+                   'reception': selectedRole === 'Reception'
+                 }">
+              <span *ngIf="selectedRole === 'Admin'">🛡️</span>
+              <span *ngIf="selectedRole === 'Doctor'">👨‍⚕️</span>
+              <span *ngIf="selectedRole === 'Reception'">🧑‍💼</span>
+            </div>
+            <div>
+              <h2 class="ap-card-title">{{ selectedRole }} login</h2>
+              <p class="ap-card-subtitle">
+                Enter your hospital username and password
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <form (ngSubmit)="login()" class="ap-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input
+                id="username"
+                type="text"
+                [(ngModel)]="username"
+                name="username"
+                autocomplete="off"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔑</span>
+              <input
+                id="password"
+                type="password"
+                [(ngModel)]="password"
+                name="password"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="ap-submit-btn">
+            Sign in
+          </button>
+        </form>
+
+        <p *ngIf="errorMessage" class="ap-msg ap-error">
+          {{ errorMessage }}
+        </p>
+
+        <p *ngIf="loginMessage" class="ap-msg ap-success">
+          {{ loginMessage }}
+        </p>
+
+        <div class="ap-hint">
+          <p class="hint-title">Test credentials (demo)</p>
+          <ul>
+            <li>Admin → <code>admin / admin123</code></li>
+            <li>Doctor → <code>doctor / doc123</code></li>
+            <li>Reception → <code>reception / rec123</code></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

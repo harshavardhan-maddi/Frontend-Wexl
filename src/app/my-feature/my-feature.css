@@ -1,0 +1,444 @@
+/* ==== Page base ==== */
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a;
+  background: linear-gradient(135deg, #e0f2f1, #e5f3ff);
+}
+
+.ap-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ap-layout {
+  width: 100%;
+  max-width: 1080px;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(148, 163, 184, 0.25);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+/* ==== Left side (brand) ==== */
+.ap-left {
+  background: linear-gradient(160deg, #006064, #007c92, #0097a7);
+  color: #e0f2f1;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ap-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ap-logo-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 2px solid rgba(224, 242, 241, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 150, 136, 0.4);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.ap-logo-mark .cross {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ap-brand-text h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+
+.ap-brand-text p {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  opacity: 0.9;
+}
+
+.ap-left-content {
+  margin-top: 18px;
+}
+
+.ap-left-content h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.ap-left-content p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.ap-left-content ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  opacity: 0.96;
+}
+
+.ap-left-content li {
+  margin-bottom: 4px;
+}
+
+/* Doctor image inside left panel */
+.ap-left-image {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.ap-left-image img {
+  width: 82%;
+  max-width: 260px;
+  filter: drop-shadow(0px 8px 18px rgba(0, 0, 0, 0.35));
+  border-radius: 10px;
+}
+
+.ap-left-footer {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+/* ==== Right side ==== */
+.ap-right {
+  padding: 22px 24px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+}
+
+/* ==== Card titles ==== */
+.ap-card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  color: #111827;
+}
+
+.ap-card-subtitle {
+  margin: 4px 0 14px;
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+/* ==== Role grid (Doctor, Reception) ==== */
+.ap-role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ap-role-tile {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.ap-role-tile:hover {
+  transform: translateY(-2px);
+  background: #edf7fb;
+  border-color: #0284c7;
+  box-shadow: 0 12px 22px rgba(15, 23, 42, 0.16);
+}
+
+.role-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: #e0f2fe;
+}
+
+.role-icon-circle.admin {
+  background: #e0f2fe;
+}
+
+.role-icon-circle.doctor {
+  background: #e0f7fa;
+}
+
+.role-icon-circle.reception {
+  background: #fff7ed;
+}
+
+.role-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.role-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.role-caption {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* Secondary admin option */
+.ap-role-secondary {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.secondary-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+
+.ap-admin-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #0284c7;
+  cursor: pointer;
+}
+
+.ap-admin-link:hover {
+  text-decoration: underline;
+}
+
+.admin-icon {
+  font-size: 16px;
+}
+
+/* ==== Login header ==== */
+.ap-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.back-link {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: #0284c7;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.selected-role-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==== Form ==== */
+.ap-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  color: #111827;
+  font-weight: 500;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.input-wrap input {
+  width: 90%;
+  padding: 8px 9px 8px 30px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+  outline: none;
+  background: #ffffff;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+
+.input-wrap input:focus {
+  border-color: #0284c7;
+  background: #f9fafb;
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.6),
+    0 0 0 4px rgba(191, 219, 254, 0.8);
+}
+
+/* ==== Submit button ==== */
+.ap-submit-btn {
+  margin-top: 4px;
+  width: 100%;
+  border-radius: 999px;
+  border: none;
+  padding: 9px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #007c92, #0097a7);
+  color: #e0f2f1;
+  box-shadow:
+    0 12px 22px rgba(0, 96, 100, 0.45),
+    0 4px 8px rgba(15, 23, 42, 0.18);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    filter 0.1s ease;
+}
+
+.ap-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 16px 30px rgba(0, 96, 100, 0.55),
+    0 6px 12px rgba(15, 23, 42, 0.2);
+}
+
+.ap-submit-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 8px 16px rgba(0, 96, 100, 0.4),
+    0 3px 6px rgba(15, 23, 42, 0.18);
+}
+
+/* ==== Messages ==== */
+.ap-msg {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.ap-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.ap-success {
+  color: #166534;
+  background: #ecfdf3;
+  border-color: #bbf7d0;
+}
+
+/* ==== Hint ==== */
+.ap-hint {
+  margin-top: 10px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: #e0f2fe;
+  border: 1px dashed rgba(37, 99, 235, 0.7);
+  font-size: 0.8rem;
+  color: #1f2937;
+}
+
+.hint-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.ap-hint ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 900px) {
+  .ap-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ap-left {
+    display: none;
+  }
+
+  .ap-right {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ap-card {
+    box-shadow: none;
+    padding: 16px 14px 18px;
+    border-radius: 14px;
+  }
+}
